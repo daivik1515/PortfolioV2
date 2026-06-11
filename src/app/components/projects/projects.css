@@ -1,0 +1,141 @@
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 30px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px;
+  border-radius: 12px;
+  height: 100%;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.project-icon-wrapper {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  background: rgba(0, 240, 255, 0.05);
+  border: 1px solid rgba(0, 240, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-icon-wrapper i {
+  font-size: 1.5rem;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan-glow);
+}
+
+.project-links {
+  display: flex;
+  gap: 16px;
+}
+
+.project-links a {
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.project-links a:hover {
+  color: var(--neon-cyan);
+  transform: translateY(-2px);
+}
+
+.project-body {
+  flex-grow: 1;
+  margin-bottom: 24px;
+}
+
+.project-title-text {
+  font-size: 1.25rem;
+  color: #fff;
+  margin-bottom: 12px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.project-card:hover .project-title-text {
+  color: var(--neon-cyan);
+}
+
+.project-description {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.project-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 20px;
+}
+
+.tech-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-chip {
+  font-family: var(--font-tech);
+  font-size: 10px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 4px 10px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.project-card:hover .tech-chip {
+  border-color: var(--neon-cyan-dim);
+  color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.02);
+}
+
+.project-card:nth-child(even) .project-icon-wrapper i {
+  color: var(--neon-purple);
+  text-shadow: 0 0 10px var(--neon-purple-glow);
+}
+
+.project-card:nth-child(even) .project-icon-wrapper {
+  background: rgba(189, 0, 255, 0.05);
+  border-color: rgba(189, 0, 255, 0.1);
+}
+
+.project-card:nth-child(even):hover {
+  border-color: var(--neon-purple);
+  box-shadow: 0 8px 32px 0 rgba(189, 0, 255, 0.15), var(--card-shadow);
+}
+
+.project-card:nth-child(even):hover .project-title-text {
+  color: var(--neon-purple);
+}
+
+.project-card:nth-child(even):hover .tech-chip {
+  border-color: var(--neon-purple-dim);
+  color: var(--neon-purple);
+  background: rgba(189, 0, 255, 0.02);
+}
+
+.project-card:nth-child(even) .project-links a:hover {
+  color: var(--neon-purple);
+}
+
+@media (max-width: 480px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}

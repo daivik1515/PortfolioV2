@@ -1,0 +1,88 @@
+<footer id="contact" class="footer-section">
+  <div class="footer-container">
+    
+    <!-- Left Info / Quick links -->
+    <div class="footer-info glass-panel">
+      <div class="footer-logo">DAIVIK<span>.SYS</span></div>
+      <p class="footer-bio">
+        Software Engineer | Graduate Teaching Assistant - Concordia University | Master of Applied Computer Science | Ex-Infoscion | Full Stack Developer
+      </p>
+      
+      <div class="footer-quicklinks">
+        <h4>QUICK_LINKS</h4>
+        <div class="links-grid">
+          <a (click)="scrollTo('home')">// HOME</a>
+          <a (click)="scrollTo('about')">// ABOUT</a>
+          <a (click)="scrollTo('experience')">// EXPERIENCE</a>
+          <a (click)="scrollTo('projects')">// PROJECTS</a>
+        </div>
+      </div>
+
+      <div class="footer-socials">
+        <h4>SOCIAL_CHANNELS</h4>
+        <div class="social-icons">
+          <a href="https://www.linkedin.com/in/daiviksaharan/" target="_blank" title="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/daivik1515" target="_blank" title="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="mailto:daivik.15.saharan@gmail.com" title="Email">
+            <i class="fa-regular fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Contact Form -->
+    <div class="footer-contact glass-panel">
+      <h3>&lt;SEND_MESSAGE /&gt;</h3>
+      <p class="contact-sub">Connect with me for projects, collaborations or inquiries.</p>
+
+      @if (isSubmitted()) {
+        <div class="success-alert">
+          <i class="fa-solid fa-circle-check"></i>
+          <div class="alert-content">
+            <h4>TRANSMISSION_SUCCESSFUL</h4>
+            <p>Your message has been logged successfully. I will get back to you shortly.</p>
+          </div>
+        </div>
+      }
+
+      @if (errorMessage()) {
+        <div class="error-alert">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+
+      <form #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)" class="contact-form">
+        <div class="form-group">
+          <label for="name">NAME</label>
+          <input type="text" id="name" name="name" [(ngModel)]="formData.name" required placeholder="John Doe" autocomplete="off" class="form-input" [disabled]="isSending()" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">EMAIL</label>
+          <input type="email" id="email" name="email" [(ngModel)]="formData.email" required email placeholder="john@example.com" autocomplete="off" class="form-input" [disabled]="isSending()" />
+        </div>
+
+        <div class="form-group">
+          <label for="message">MESSAGE</label>
+          <textarea id="message" name="message" [(ngModel)]="formData.message" required rows="4" placeholder="Your message here..." class="form-input text-area" [disabled]="isSending()"></textarea>
+        </div>
+
+        <button type="submit" [disabled]="contactForm.invalid || isSending()" class="neon-btn neon-btn-purple">
+          <i class="fa-solid" [ngClass]="isSending() ? 'fa-spinner fa-spin' : 'fa-paper-plane'"></i> 
+          {{ isSending() ? 'TRANSMITTING_DATA...' : 'TRANSMIT_DATA()' }}
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>Created by DAIVIK SAHARAN <i class="fa-solid fa-heart heart-pulse"></i></p>
+    <p class="sys-version">daivik-sys v2.0.26 // angular standalone</p>
+  </div>
+</footer>

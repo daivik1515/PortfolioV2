@@ -1,0 +1,37 @@
+<nav class="navbar" [class.scrolled]="isScrolled()">
+  <div class="nav-container">
+    <div class="nav-logo" (click)="scrollTo('home')">
+      DAIVIK<span>.SYS</span>
+    </div>
+    
+    <div class="nav-links">
+      <a (click)="scrollTo('home')" [class.active]="activeSection() === 'home'">
+        <span class="nav-num">01.</span>HOME
+      </a>
+      <a (click)="scrollTo('about')" [class.active]="activeSection() === 'about'">
+        <span class="nav-num">02.</span>ABOUT
+      </a>
+      <a (click)="scrollTo('experience')" [class.active]="activeSection() === 'experience'">
+        <span class="nav-num">03.</span>EXPERIENCE
+      </a>
+      <a (click)="scrollTo('projects')" [class.active]="activeSection() === 'projects'">
+        <span class="nav-num">04.</span>PROJECTS
+      </a>
+      <a (click)="scrollTo('contact')" [class.active]="activeSection() === 'contact'">
+        <span class="nav-num">05.</span>CONTACT
+      </a>
+    </div>
+
+    <div class="nav-socials">
+      <a href="https://github.com/daivik1515" target="_blank" title="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/daiviksaharan/" target="_blank" title="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+      <a href="mailto:daivik.15.saharan@gmail.com" title="Email">
+        <i class="fa-regular fa-envelope"></i>
+      </a>
+    </div>
+  </div>
+</nav>

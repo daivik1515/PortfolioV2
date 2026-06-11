@@ -1,0 +1,304 @@
+/* Global Stylesheet for Daivik Saharan's Portfolio */
+
+:root {
+  /* Colors */
+  --bg-darker: #020205;
+  --bg-dark: #07070f;
+  --bg-card: rgba(12, 12, 25, 0.65);
+  
+  --neon-cyan: #00f0ff;
+  --neon-cyan-dim: rgba(0, 240, 255, 0.15);
+  --neon-cyan-glow: rgba(0, 240, 255, 0.4);
+  
+  --neon-purple: #bd00ff;
+  --neon-purple-dim: rgba(189, 0, 255, 0.15);
+  --neon-purple-glow: rgba(189, 0, 255, 0.4);
+  
+  --text-main: #f5f5fa;
+  --text-muted: #8b8ea8;
+  --text-dark: #4e5066;
+
+  /* Layout & Glassmorphism */
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-hover: rgba(0, 240, 255, 0.3);
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+
+  /* Fonts */
+  --font-tech: 'Orbitron', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-darker);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 50% 0%, #0d0d26 0%, var(--bg-darker) 70%);
+}
+
+/* Custom Cyber Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(189, 0, 255, 0.2);
+  border-radius: 4px;
+  border: 1px solid rgba(0, 240, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan-dim);
+  box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+/* Typography Defaults */
+h1, h2, h3, h4, h5, h6, .tech-font {
+  font-family: var(--font-tech);
+  letter-spacing: 1.5px;
+  color: var(--text-main);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+p {
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+a {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px var(--neon-cyan-glow);
+}
+
+/* Glassmorphism Helper Classes */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-panel:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 8px 32px 0 rgba(0, 240, 255, 0.15), var(--card-shadow);
+}
+
+.neon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--neon-cyan);
+  border: 1px solid var(--neon-cyan);
+  padding: 10px 22px;
+  border-radius: 4px;
+  font-family: var(--font-tech);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  letter-spacing: 1.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 5px rgba(0, 240, 255, 0.1);
+}
+
+.neon-btn:hover {
+  background: var(--neon-cyan-dim);
+  color: #fff;
+  box-shadow: 0 0 15px var(--neon-cyan-glow);
+  transform: translateY(-2px);
+}
+
+.neon-btn-purple {
+  color: var(--neon-purple);
+  border-color: var(--neon-purple);
+}
+
+.neon-btn-purple:hover {
+  background: var(--neon-purple-dim);
+  box-shadow: 0 0 15px var(--neon-purple-glow);
+}
+
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 24px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  text-align: center;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-purple), transparent);
+}
+
+.section-subtitle {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 60px;
+}
+
+/* Animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glitch {
+  0% {
+    text-shadow: 1px 1px 0 rgba(255,0,0,0.5), -1px -1px 0 rgba(0,0,255,0.5);
+  }
+  50% {
+    text-shadow: -2px 1px 0 rgba(0,255,0,0.5), 1px -2px 0 rgba(255,0,255,0.5);
+  }
+  100% {
+    text-shadow: 1px -1px 0 rgba(255,0,0,0.5), -1px 1px 0 rgba(0,0,255,0.5);
+  }
+}
+
+/* Custom Interactive Tech Cursor Follower */
+.tech-cursor-outer {
+  position: fixed;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--neon-cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px var(--neon-cyan-glow);
+  transition: width 0.3s cubic-bezier(0.215, 0.61, 0.355, 1), 
+              height 0.3s cubic-bezier(0.215, 0.61, 0.355, 1), 
+              border-color 0.3s ease,
+              opacity 0.4s ease;
+  opacity: 0;
+}
+
+.tech-cursor-inner {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  background-color: var(--neon-purple);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px var(--neon-purple-glow);
+  transition: opacity 0.4s ease, transform 0.2s ease;
+  opacity: 0;
+}
+
+.tech-cursor-tag {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-family: var(--font-tech);
+  font-size: 8px;
+  color: var(--neon-cyan);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: rgba(2, 2, 5, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  padding: 4px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.tag-status {
+  color: var(--neon-purple);
+  font-weight: 600;
+}
+
+/* Visibility states */
+.tech-cursor-outer.visible,
+.tech-cursor-inner.visible,
+.tech-cursor-tag.visible {
+  opacity: 1;
+}
+
+/* Hover active states */
+.tech-cursor-outer.hovering {
+  width: 42px;
+  height: 42px;
+  border-color: var(--neon-purple);
+  border-width: 1.5px;
+  box-shadow: 0 0 15px var(--neon-purple-glow);
+}
+
+.tech-cursor-inner.hovering {
+  transform: translate(-50%, -50%) scale(1.5);
+  background-color: var(--neon-cyan);
+  box-shadow: 0 0 10px var(--neon-cyan-glow);
+}
+
+@media (hover: none) {
+  /* Hide custom cursor elements on touch devices */
+  .tech-cursor-outer,
+  .tech-cursor-inner,
+  .tech-cursor-tag {
+    display: none !important;
+  }
+}
+

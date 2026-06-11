@@ -1,0 +1,27 @@
+<app-navbar></app-navbar>
+<app-hero></app-hero>
+<app-about></app-about>
+<app-experience></app-experience>
+<app-projects></app-projects>
+<app-footer></app-footer>
+
+<!-- Custom Tech Cursor Follower -->
+<div class="tech-cursor-outer" 
+     [class.visible]="isMouseOnScreen()"
+     [class.hovering]="isHovering()"
+     [style.left.px]="outerX()" 
+     [style.top.px]="outerY()"></div>
+
+<div class="tech-cursor-inner" 
+     [class.visible]="isMouseOnScreen()"
+     [class.hovering]="isHovering()"
+     [style.left.px]="clientX()" 
+     [style.top.px]="clientY()"></div>
+
+<div class="tech-cursor-tag" 
+     [class.visible]="isMouseOnScreen() && !isHovering()"
+     [style.left.px]="clientX() + 15" 
+     [style.top.px]="clientY() + 15">
+  <span>X:{{ clientX() }} Y:{{ clientY() }}</span>
+  <span class="tag-status">//SYS_OK</span>
+</div>

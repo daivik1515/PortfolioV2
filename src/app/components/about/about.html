@@ -1,0 +1,103 @@
+<section id="about" class="section-container">
+  <h2 class="section-title">ABOUT ME</h2>
+  <p class="section-subtitle">Get to know the developer behind the code and interact with the terminal diagnostics</p>
+
+  <div class="about-grid">
+    <!-- Left Column: Biography and Interactive Terminal -->
+    <div class="about-main-info">
+      <div class="bio-text glass-panel">
+        <h3>Nice to meet you. You can get to know me here :)</h3>
+        <p>
+          Hi, I’m <strong>Daivik Saharan</strong>, a passionate Full-Stack Software Developer with expertise in Angular, React, Java, Python, JavaScript and modern developer tools like Docker, AWS, and Git. I’m currently pursuing a Master of Applied Computer Science at Concordia University while honing my skills through impactful projects and professional experiences.
+        </p>
+        <p>
+          I’ve optimized web and desktop applications at Infosys, enhanced productivity tools as a Front-End Engineer Intern at Alore Growth OS, and mentored students as a Teaching Assistant. My projects showcase a strong foundation in data structures, scalable system design and responsive UI development, delivering measurable improvements in performance and user experience.
+        </p>
+      </div>
+
+      <!-- Tech Terminal -->
+      <div class="terminal-container glass-panel">
+        <div class="terminal-header">
+          <div class="terminal-buttons">
+            <span class="t-btn red"></span>
+            <span class="t-btn yellow"></span>
+            <span class="t-btn green"></span>
+          </div>
+          <div class="terminal-title">diagnostics@daivik.sys: ~</div>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-scroll-area">
+            @for (line of terminalLines(); track $index) {
+              <div class="terminal-line" [ngClass]="line.type">
+                {{ line.text }}
+              </div>
+            }
+          </div>
+          <form (submit)="handleCommand()" class="terminal-input-form">
+            <span class="prompt">visitor@daivik.sys:~$</span>
+            <input type="text" name="command" [(ngModel)]="currentInput" placeholder="type 'help'..." autocomplete="off" class="terminal-input" />
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Academic diagnostic blocks -->
+    <div class="about-education-timeline">
+      <h3 class="edu-title-main"><i class="fa-solid fa-graduation-cap"></i> EDUCATION_HISTORY</h3>
+      
+      <div class="edu-card glass-panel">
+        <div class="edu-card-glow"></div>
+        <div class="edu-header">
+          <div class="edu-logo-standin"><i class="fa-solid fa-university"></i></div>
+          <div class="edu-header-text">
+            <h4>Concordia University</h4>
+            <span class="edu-loc">Montreal, QC, Canada</span>
+          </div>
+        </div>
+        <div class="edu-body">
+          <p class="edu-degree">Master of Applied Computer Science</p>
+          <span class="edu-duration">Aug 2023 - May 2025</span>
+          <div class="edu-meta">
+            <span class="gpa-tag">GPA: 3.77 / 4.30</span>
+          </div>
+          <div class="edu-courses">
+            <span class="course-label">Key Core Modules:</span>
+            <div class="course-tags">
+              <span>Programming & Problem Solving</span>
+              <span>Algorithm Design</span>
+              <span>Distributed Systems</span>
+              <span>Advanced OOP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-card glass-panel">
+        <div class="edu-card-glow"></div>
+        <div class="edu-header">
+          <div class="edu-logo-standin"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="edu-header-text">
+            <h4>UIET, India</h4>
+            <span class="edu-loc">Haryana, India</span>
+          </div>
+        </div>
+        <div class="edu-body">
+          <p class="edu-degree">B.Tech (Computer Science & Engineering)</p>
+          <span class="edu-duration">Aug 2018 - May 2022</span>
+          <div class="edu-meta">
+            <span class="gpa-tag font-purple">GPA: 9.04 / 10</span>
+          </div>
+          <div class="edu-courses">
+            <span class="course-label">Key Core Modules:</span>
+            <div class="course-tags">
+              <span>Design & Analysis of Algorithms</span>
+              <span>OOP Database Systems</span>
+              <span>Operating Systems</span>
+              <span>Computer Networks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
